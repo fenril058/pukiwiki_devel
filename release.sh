@@ -233,6 +233,11 @@ test -z "$__noremove" && {
        find "$pkg_dir" -type f -name '.cvsignore' | xargs rm -f
 }
 
+# Get back original files ----------------------------------
+mv $pkg_dir/wiki/_526563656E744368616E676573.txt $pkg_dir/wiki/526563656E744368616E676573.txt
+mv $pkg_dir/cache/_recent.dat $pkg_dir/cache/recent.dat
+
+
 
 # Conversion ------------------------------------------------
 

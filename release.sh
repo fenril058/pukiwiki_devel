@@ -182,7 +182,7 @@ if [ "$__charconv" ] ; then
     for list in "$@" ; do
       # Very rough conversion!
       #sed 's/UTF-8/EUC-JP/g' "$list" > "$list.$$.tmp" && mv "$list.$$.tmp" "$list"
-      # This is very specific logit for PukiWiki 1.5.x source code
+      # This is very specific logic for PukiWiki 1.5.x source code
       sed -i 's#^define('\''PKWK_UTF8_ENABLE'\'', *1);#//UTF-8:\0#' "$list"
       sed -i 's#^case \+'\''ko'\'': *define('\''MB_LANGUAGE'\'', *'\''Korean'\''#//UTF-8:\0#' "$list"
       sed -i 's#^[^a-zA-Z]*// *See *BugTrack2/13 *for *all#//UTF-8:\0#' "$list"

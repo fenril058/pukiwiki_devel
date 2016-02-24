@@ -1,12 +1,14 @@
 #!/bin/sh
-# $Id: release.sh,v 1.35 2011/06/05 14:22:51 henoheno Exp $
-# $CVSKNIT_Id: release.sh,v 1.11 2004/05/28 14:26:24 henoheno Exp $
+
+# release.sh
+#
 #  Release automation script for PukiWiki
 #  ==========================================================
    Copyright='(C) 2002-2004,2011 minix-up project, All Rights Reserved'
    Homepage='http://cvsknit.sourceforge.net/'
    License='(also revised)BSD Licnese, NO WARRANTY'
 #
+set -ex
 
 # Name and Usage --------------------------------------------
 _name="` basename $0 `"
@@ -256,12 +258,17 @@ test -z "$__noremove" && {
   fi
   echo find "$pkg_dir" -type f -name '.cvsignore' "| xargs rm -f"
        find "$pkg_dir" -type f -name '.cvsignore' | xargs rm -f
+  echo find "$pkg_dir" -type f -name '.gitignore' -exec rm -f {} \;
+       find "$pkg_dir" -type f -name '.gitignore' -exec rm -f {} \;
 }
 
 # Get back original files ----------------------------------
-mv $pkg_dir/wiki/_526563656E744368616E676573.txt $pkg_dir/wiki/526563656E744368616E676573.txt
-mv $pkg_dir/cache/_recent.dat $pkg_dir/cache/recent.dat
-
+if [ -f "$pkg_dir/wiki/_526563656E744368616E676573.txt" ] ; then
+  mv $pkg_dir/wiki/_526563656E744368616E676573.txt $pkg_dir/wiki/526563656E744368616E676573.txt
+fi
+if [ -f "$pkg_dir/cache/_recent.dat" ] ; then
+  mv $pkg_dir/cache/_recent.dat $pkg_dir/cache/recent.dat
+fi
 
 
 # Conversion ------------------------------------------------

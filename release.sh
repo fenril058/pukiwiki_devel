@@ -67,7 +67,7 @@ chmod_pkg(){
     find . -type d | while read line; do chmod 755 "$line"; done
     find . -type f | while read line; do chmod 644 "$line"; done
     # Add write permission for PukiWiki
-    chmod 777 attach backup cache counter diff trackback wiki* 2>/dev/null
+    chmod 777 attach backup cache counter diff wiki* 2>/dev/null
     chmod 666 wiki*/*.txt cache/*.dat cache/*.ref cache/*.rel  2>/dev/null
   )
 }

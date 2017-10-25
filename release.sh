@@ -260,6 +260,10 @@ test -z "$__noremove" && {
        find "$pkg_dir" -type f -name '.cvsignore' | xargs rm -f
   echo find "$pkg_dir" -type f -name '.gitignore' -exec rm -f {} \;
        find "$pkg_dir" -type f -name '.gitignore' -exec rm -f {} \;
+  echo find "$pkg_dir" -type f -name '.eslintrc.json' -exec rm -f {} \;
+       find "$pkg_dir" -type f -name '.eslintrc.json' -exec rm -f {} \;
+  echo find "$pkg_dir" -type f -name 'package.json' -exec rm -f {} \;
+       find "$pkg_dir" -type f -name 'package.json' -exec rm -f {} \;
 }
 
 # Get back original files ----------------------------------

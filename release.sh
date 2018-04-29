@@ -305,19 +305,19 @@ if [ "$__charconv" ] ; then
 
   # Filename encoded 'encoded-EUC-JP' to 'encoded-UTF-8'
   echo "Renaming encoded-EUC-JP => encoded-UTF-8 ..."
-  ( cd "$pkg_dir" &&
-    for dir in wiki wiki.en cache; do
-      ( cd "$dir" &&
-        ls *.txt *.ref *.rel 2>/dev/null | while read line; do
-	  target="`$encls "$line" 2>/dev/null`" || exit 1
-	  if [ "x$line" != "x$target" ] ; then
-            echo " " mv "$dir/$line" "$dir/$target"
-                     mv "$line" "$target" || exit 1
-	  fi
-        done
-      ) || exit 1
-    done
-  ) || err "stop."
+#  ( cd "$pkg_dir" &&
+#    for dir in wiki wiki.en cache; do
+#      ( cd "$dir" &&
+#        ls *.txt *.ref *.rel 2>/dev/null | while read line; do
+#	  target="`$encls "$line" 2>/dev/null`" || exit 1
+#	  if [ "x$line" != "x$target" ] ; then
+#            echo " " mv "$dir/$line" "$dir/$target"
+#                     mv "$line" "$target" || exit 1
+#	  fi
+#        done
+#      ) || exit 1
+#    done
+#  ) || err "stop."
 fi
 
 # chmod -----------------------------------------------------

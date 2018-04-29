@@ -97,8 +97,8 @@ if (empty($argv)) usage();
 // Options
 $f_all = FALSE;
 $suffix = '.txt';
-$encoding_from = 'EUC-JP';
-$encoding_to   = 'UTF-8';
+$encoding_from = 'UTF-8';
+$encoding_to   = 'EUC-JP';
 foreach ($argv as $key => $value) {
 	if ($value != '' && $value[0] != '-') break;
 	$optarg = '';

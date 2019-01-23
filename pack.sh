@@ -10,8 +10,8 @@ echo $REV4
 
 DIR=D$(date "+%Y%m%d-%H%M")
 
-SUFFIX='-rc4-'
-OUTPUT_DIR='_build_package_152_rc4'
+SUFFIX='-rc5-'
+OUTPUT_DIR='_build_package_152_rc5'
 
 ./release.sh --git --zip --name pukiwiki-1.5.2_utf8 \
   --utf8 --repo git://git.osdn.jp/gitroot/pukiwiki/pukiwiki.git \

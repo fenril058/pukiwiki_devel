@@ -2,7 +2,7 @@
 
 set -exu
 
-# usage: REVISION=xxxxxxx SUFFIX=rc2 ./pack.sh
+# usage: REVISION=xxxxxxx VERSION=1.5.3 SUFFIX=rc2 ./pack.sh
 
 echo REVISION: $REVISION
 
@@ -11,18 +11,18 @@ echo $REV4
 
 DIR=D$(date "+%Y%m%d-%H%M")
 
-OUTPUT_DIR="_build_package_152_${SUFFIX}"
+OUTPUT_DIR="_build_package_${VERSION}_${SUFFIX}"
 
-./release.sh --git --zip --name pukiwiki-1.5.2_utf8 \
+./release.sh --git --zip --name pukiwiki-${VERSION}_utf8 \
   --utf8 --repo git://git.osdn.jp/gitroot/pukiwiki/pukiwiki.git \
   $REVISION
 
-./release.sh --git --zip --name pukiwiki-1.5.2_eucjp \
+./release.sh --git --zip --name pukiwiki-${VERSION}_eucjp \
   --eucjp --repo git://git.osdn.jp/gitroot/pukiwiki/pukiwiki.git \
   $REVISION
 
-cp -p pukiwiki-1.5.2_utf8.zip pukiwiki-1.5.2-${SUFFIX}-${REV4}_utf8.zip
-cp -p pukiwiki-1.5.2_eucjp.zip pukiwiki-1.5.2-${SUFFIX}-${REV4}_eucjp.zip
+cp -p pukiwiki-${VERSION}_utf8.zip pukiwiki-${VERSION}-${SUFFIX}-${REV4}_utf8.zip
+cp -p pukiwiki-${VERSION}_eucjp.zip pukiwiki-${VERSION}-${SUFFIX}-${REV4}_eucjp.zip
 
 mkdir $OUTPUT_DIR
 mv *.zip $OUTPUT_DIR/

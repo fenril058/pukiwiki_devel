@@ -27,3 +27,7 @@ cp -p pukiwiki-${VERSION}_eucjp.zip pukiwiki-${VERSION}-${SUFFIX}-${REV4}_eucjp.
 mkdir $OUTPUT_DIR
 mv *.zip $OUTPUT_DIR/
 
+DATENOW=$(date +'%Y%m%d_%H%M')
+mv pukiwiki-${VERSION}_utf8 _pukiwiki-${VERSION}_utf8_${DATENOW}
+mv pukiwiki-${VERSION}_eucjp _pukiwiki-${VERSION}_eucjp_${DATENOW}
+

@@ -9,9 +9,14 @@ echo REVISION: $REVISION
 REV4=${REVISION:0:4}
 echo $REV4
 
-DIR=D$(date "+%Y%m%d-%H%M")
+# Ensure dirs
+pushd ../outputs
+popd
+pushd ../tmp
+popd
 
-OUTPUT_DIR="_build_package_${VERSION}_${SUFFIX}"
+OUTPUT_DIR="../outputs/_build_package_${VERSION}_${SUFFIX}"
+mkdir $OUTPUT_DIR
 
 ./release.sh --git --zip --name pukiwiki-${VERSION}_utf8 \
   --utf8 --repo git://git.osdn.jp/gitroot/pukiwiki/pukiwiki.git \
@@ -24,10 +29,9 @@ OUTPUT_DIR="_build_package_${VERSION}_${SUFFIX}"
 cp -p pukiwiki-${VERSION}_utf8.zip pukiwiki-${VERSION}-${SUFFIX}-${REV4}_utf8.zip
 cp -p pukiwiki-${VERSION}_eucjp.zip pukiwiki-${VERSION}-${SUFFIX}-${REV4}_eucjp.zip
 
-mkdir $OUTPUT_DIR
 mv *.zip $OUTPUT_DIR/
 
 DATENOW=$(date +'%Y%m%d_%H%M')
-mv pukiwiki-${VERSION}_utf8 _pukiwiki-${VERSION}_utf8_${DATENOW}
-mv pukiwiki-${VERSION}_eucjp _pukiwiki-${VERSION}_eucjp_${DATENOW}
+mv pukiwiki-${VERSION}_utf8 ../tmp/_pukiwiki-${VERSION}_utf8_${DATENOW}
+mv pukiwiki-${VERSION}_eucjp ../tmp/_pukiwiki-${VERSION}_eucjp_${DATENOW}
 

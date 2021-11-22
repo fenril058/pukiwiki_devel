@@ -55,3 +55,7 @@ pushd $PATCH_DIR
 popd
 cp -p ${PATCH_DIR}/*.patch.zip $OUTPUT_DIR/
 
+pushd $OUTPUT_DIR/
+  sha256sum *
+popd
+
